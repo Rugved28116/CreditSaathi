@@ -1,0 +1,10 @@
+"use client";
+import Link from "next/link";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { api } from "@/lib/api";
+import { DecisionBadge, EmptyState, ErrorState, LoadingState } from "@/components/states";
+export default function ApplicantsPage() {
+  const [search,setSearch]=useState(""); const qc=useQueryClient(); const query=useQuery({queryKey:["applicants",search],queryFn:()=>api.applicants(search)}); const remove=useMutation({mutationFn:api.remove,onSuccess:()=>qc.invalidateQueries({queryKey:["applicants"]})});
+  return <div className="space-y-6"><div className="flex items-end justify-between"><div><p className="eyebrow">Saved records</p><h1 className="page-title">Applicants</h1></div><Link className="btn-primary" href="/">New assessment</Link></div><input aria-label="Search applicants" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by name or tag" className="w-full rounded-lg border bg-white px-4 py-3"/>{query.isPending?<LoadingState/>:query.error?<ErrorState error={query.error}/>:query.data.length===0?<EmptyState>No saved applicants match this view.</EmptyState>:<div className="overflow-x-auto rounded-xl border bg-white"><table className="w-full text-left"><thead className="bg-card text-sm"><tr><th>Name</th><th>Traditional</th><th>CreditSaathi</th><th>Score</th><th>Actions</th></tr></thead><tbody>{query.data.map(a=><tr key={a.id} className="border-t"><td><Link className="font-semibold text-secondary hover:underline" href={`/applicants/${a.id}`}>{a.identity.name_tag}</Link></td><td><DecisionBadge approved={a.scoring.trad_decision}/></td><td><DecisionBadge approved={a.scoring.cs_decision}/></td><td>{a.scoring.cs_score}</td><td className="space-x-3"><Link className="text-secondary hover:underline" href={`/applicants/${a.id}/edit`}>Edit</Link><button className="text-primary hover:underline" onClick={()=>{if(confirm("Delete this applicant?"))remove.mutate(a.id)}}>Delete</button></td></tr>)}</tbody></table></div>}</div>;
+}

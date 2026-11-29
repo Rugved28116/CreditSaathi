@@ -1,0 +1,52 @@
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
+.vercel/
+.pytest_cache/
+*.swp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/npm-debug.log*
+*.tsbuildinfo
+frontend/.vercel/
+
+# Backend / Python
+backend/.venv/
+**/__pycache__/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/.vercel/
+*.py[cod]
+*.egg-info/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# ML artifacts are versioned model inputs supplied by the ML team.  Local
+# experiment output and alternative serialized formats remain ignored.
+ml/artifacts/__pycache__/
+*.pkl
+*.joblib
+*.model
+*.onnx
+
+# Temporary files
+tmp/
+*.tmp
+
+# Test and coverage output
+.coverage
+htmlcov/
